@@ -9,7 +9,6 @@ import {
   FileText,
   KeyRound,
   MapPin,
-  MessageSquareText,
   Pause,
   Play,
   Search,
@@ -26,10 +25,10 @@ import equipmentAsset from "@/assets/imported/roadready/e-excavator.jpg.asset.js
 export const JOURNEY_STAGE_DURATION = 3200;
 
 const stages = [
-  { label: "Discover", caption: "Explore trusted rentals" },
-  { label: "Verify", caption: "Confirm who you're renting from" },
-  { label: "Connect", caption: "Talk directly with the owner" },
-  { label: "Rent", caption: "Agree, sign, and move in" },
+  { label: "Discover" },
+  { label: "Verify" },
+  { label: "Connect" },
+  { label: "Rent" },
 ] as const;
 
 function DiscoverStage() {
@@ -75,9 +74,6 @@ function DiscoverStage() {
           </article>
         ))}
       </div>
-      <div className="flex items-center gap-2 text-[11px] text-muted-foreground">
-        <BadgeCheck className="h-4 w-4 text-accent" /> Clear pricing and owner identity status on every listing
-      </div>
     </div>
   );
 }
@@ -113,7 +109,7 @@ function VerifyStage() {
           </div>
         </div>
         <p className="mt-3 border-l-2 border-warning pl-2.5 text-[10px] leading-relaxed text-muted-foreground">
-          ID verification confirms the person, not property ownership. Always confirm ownership and view before paying.
+          Confirms identity, not ownership. View before you pay.
         </p>
       </section>
     </div>
@@ -170,7 +166,7 @@ function RentStage() {
       </section>
       <div className="flex items-center gap-3 rounded-lg bg-accent p-3.5 text-accent-foreground shadow-card">
         <span className="rounded-full bg-accent-foreground/15 p-2"><KeyRound className="h-5 w-5" /></span>
-        <div><p className="text-xs font-bold">Rental journey complete</p><p className="mt-0.5 text-[10px] text-accent-foreground/80">Agreement signed. Welcome home.</p></div>
+        <p className="text-xs font-bold">Rental journey complete</p>
         <CheckCircle2 className="ml-auto h-5 w-5 shrink-0" />
       </div>
     </div>
@@ -226,12 +222,10 @@ export function HeroJourney({ onStageChange }: { onStageChange?: (stage: string)
   return (
     <div ref={rootRef} onPointerMove={onPointerMove} onPointerLeave={onPointerLeave} className="rental-journey relative min-w-0" role="region" aria-label="How renting with FaydaRent works" data-active-stage={stages[active]?.label.toLowerCase()}>
       <p className="sr-only" aria-live="polite">Current demonstration stage: {stages[active]?.label}</p>
-      <div className="journey-float journey-float-a" aria-hidden="true"><ShieldCheck className="h-4 w-4" /><span><strong>ID verified</strong><small>Fayda identity check</small></span></div>
-      <div className="journey-float journey-float-b" aria-hidden="true"><CheckCircle2 className="h-4 w-4" /><span><strong>Agreement signed</strong><small>QR-verifiable contract</small></span></div>
       <div className="rental-journey-frame overflow-hidden rounded-2xl border border-primary-foreground/15 bg-card text-card-foreground shadow-lift">
         <header className="flex items-center gap-3 border-b border-border px-4 py-3 sm:px-5">
           <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground"><KeyRound className="h-4 w-4" /></span>
-          <div className="min-w-0 flex-1"><p className="text-xs font-extrabold">FaydaRent</p><p className="text-[9px] text-muted-foreground">Your rental journey</p></div>
+          <p className="min-w-0 flex-1 truncate text-xs font-extrabold">Rental journey</p>
           <span className="rounded-full bg-accent-soft px-2.5 py-1 text-[10px] font-bold text-accent">{String(active + 1).padStart(2, "0")} / 04</span>
         </header>
         <div className="h-[400px] bg-background p-4 sm:h-[430px] sm:p-5">
@@ -258,17 +252,15 @@ export function HeroJourney({ onStageChange }: { onStageChange?: (stage: string)
               </button>
             ))}
           </div>
-          <div className="mt-2 flex min-h-8 items-center justify-between gap-3 px-1">
-            <p className="truncate text-[10px] text-muted-foreground">{stages[active]?.caption}</p>
-            {!reducedMotion && (
-              <Button type="button" variant="ghost" size="sm" className="h-7 shrink-0 px-2 text-[10px]" onClick={() => setPaused((value) => !value)} aria-label={paused ? "Play rental journey" : "Pause rental journey"}>
-                {paused ? <Play className="h-3 w-3" /> : <Pause className="h-3 w-3" />}{paused ? "Play" : "Pause"}
+          {!reducedMotion && (
+            <div className="mt-2 flex justify-end px-1">
+              <Button type="button" variant="ghost" size="sm" className="h-7 w-7 shrink-0 p-0" onClick={() => setPaused((value) => !value)} aria-label={paused ? "Play rental journey" : "Pause rental journey"} aria-pressed={paused}>
+                {paused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
               </Button>
-            )}
-          </div>
+            </div>
+          )}
         </footer>
       </div>
-      <p className="mt-3 flex items-center justify-center gap-2 text-[10px] text-primary-foreground/60"><MessageSquareText className="h-3.5 w-3.5" /> Select any step to explore the journey</p>
     </div>
   );
 }

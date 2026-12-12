@@ -1,6 +1,6 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState } from "react";
-import { ArrowRight, BadgeCheck, FileCheck2, Search, ShieldCheck } from "lucide-react";
+import { ArrowRight, BadgeCheck, FileCheck2, Pause, Play, Search, ShieldCheck } from "lucide-react";
 import { PageShell } from "@/components/site/PageShell";
 import { HeroJourney } from "@/components/site/HeroJourney";
 import { ListingCard } from "@/components/site/ListingCard";
@@ -214,8 +214,8 @@ function Hero() {
             <h1 className="rental-hero-title mt-5 max-w-2xl font-bold">
               {lang === "am" ? "ያግኙ። ያረጋግጡ። በእምነት ይከራዩ።" : <>Find. Verify. <span className="rental-hero-title-accent">Rent with confidence.</span></>}
             </h1>
-            <p className="mt-5 max-w-xl text-base leading-relaxed text-primary-foreground/75 sm:text-lg">
-              {lang === "am" ? "የኪራይ እድሎችን ያግኙ፣ ከተረጋገጡ ባለቤቶች ጋር ይገናኙ፣ የኪራይ ጉዞዎንም በአንድ የታመነ መድረክ ያስተዳድሩ።" : "Discover rental opportunities, connect with verified owners, and manage your rental journey in one trusted platform."}
+            <p className="mt-5 max-w-lg text-base leading-relaxed text-primary-foreground/75 sm:text-lg">
+              {lang === "am" ? "ቤቶች፣ ተሽከርካሪዎች እና መሳሪያዎች — የተረጋገጡ ባለቤቶች፣ ግልጽ ዋጋ።" : "Homes, vehicles and equipment from ID-verified owners. Clear terms, upfront pricing."}
             </p>
             <form
               onSubmit={(e) => {
@@ -278,9 +278,14 @@ function Hero() {
               <li><FileCheck2 aria-hidden="true" /> {lang === "am" ? "ዲጂታል ውሎች" : "Digital agreements"}</li>
               <li><BadgeCheck aria-hidden="true" /> {lang === "am" ? "ግልጽ ዋጋ" : "Upfront pricing"}</li>
             </ul>
-            <p className="mt-5 text-xs text-primary-foreground/60">FaydaRent is not endorsed by the National ID Program.</p>
-            <button type="button" className="hero-motion-control mt-3 rounded-md border border-primary-foreground/20 px-3 py-1.5 text-xs text-primary-foreground/75" aria-pressed={backgroundPaused} onClick={() => setBackgroundPaused((paused) => !paused)}>
-              {backgroundPaused ? "Play background motion" : "Pause background motion"}
+            <button
+              type="button"
+              className="hero-motion-control mt-6 rounded-md p-1.5 text-primary-foreground/70"
+              aria-pressed={backgroundPaused}
+              aria-label={backgroundPaused ? "Play background motion" : "Pause background motion"}
+              onClick={() => setBackgroundPaused((paused) => !paused)}
+            >
+              {backgroundPaused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
             </button>
           </div>
           <HeroJourney onStageChange={setJourneyStage} />
