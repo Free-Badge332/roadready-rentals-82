@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Imported application
+- Keep the imported TanStack application and existing external service connections; this is a source-preserving import, not a redesign or data migration.
+- Keep original environment configuration untouched; the user explicitly requires byte-for-byte .env preservation.
+- Use project-owned pointers under src/assets/imported for original image bytes so image delivery does not depend on the source project's deployment.
+- Retain backend source for the original hosted service; do not launch NestJS inside the web Worker.
+- Scope uploaded-background motion to the home hero, with pause/play and reduced-motion support, to keep the remaining marketplace unchanged.

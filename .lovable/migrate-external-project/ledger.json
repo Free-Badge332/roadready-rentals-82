@@ -1,0 +1,40 @@
+{
+  "source": "https://github.com/ezadin2/roadready-rentals-80",
+  "capabilities": [
+    {
+      "capability": "code and routes",
+      "source": "repository main",
+      "outcome": "import unchanged",
+      "status": "verified",
+      "next_action": "None; home, rentals, eight public routes and mobile menu passed; 81 source tests passed"
+    },
+    {
+      "capability": "environment and existing services",
+      "source": "repository .env and hosted API",
+      "outcome": "preserve as explicitly requested",
+      "status": "verified",
+      "next_action": "Environment byte equality confirmed; original API returned 16 records and app displayed 13 available listings"
+    },
+    {
+      "capability": "images",
+      "source": "repository CDN asset pointers",
+      "outcome": "preserve original image bytes",
+      "status": "verified",
+      "next_action": "All 21 original images copied byte-for-byte to project-owned assets and browser decoded; all 13 rental card photos decoded"
+    },
+    {
+      "capability": "schema, records, auth identities, authorization",
+      "source": "existing external Supabase and hosted API",
+      "outcome": "preserve existing connections, no migration per user constraint",
+      "status": "not_changed",
+      "next_action": "Existing services unchanged; private account flows not checked without a signed-in user"
+    },
+    {
+      "capability": "payments, identity verification, email, schedules, callbacks, webhooks",
+      "source": "repository backend and server functions",
+      "outcome": "preserve source code and existing endpoints",
+      "status": "not_changed",
+      "next_action": "Original code retained; live payments, identity verification, email and jobs not exercised"
+    }
+  ]
+}
